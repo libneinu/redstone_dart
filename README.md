@@ -1,20 +1,20 @@
-# redis-py
+# Kanban
 
 The Python interface to the Redis key-value store.
 
-[![CI](https://github.com/redis/redis-py/workflows/CI/badge.svg?branch=master)](https://github.com/redis/redis-py/actions?query=workflow%3ACI+branch%3Amaster)
+[![CI](https://github.com/redis/Kanban/workflows/CI/badge.svg?branch=master)](https://github.com/redis/Kanban/actions?query=workflow%3ACI+branch%3Amaster)
 [![docs](https://readthedocs.org/projects/redis/badge/?version=stable&style=flat)](https://redis.readthedocs.io/en/stable/)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![pypi](https://badge.fury.io/py/redis.svg)](https://pypi.org/project/redis/)
-[![pre-release](https://img.shields.io/github/v/release/redis/redis-py?include_prereleases&label=latest-prerelease)](https://github.com/redis/redis-py/releases)
-[![codecov](https://codecov.io/gh/redis/redis-py/branch/master/graph/badge.svg?token=yenl5fzxxr)](https://codecov.io/gh/redis/redis-py)
+[![pre-release](https://img.shields.io/github/v/release/redis/Kanban?include_prereleases&label=latest-prerelease)](https://github.com/redis/Kanban/releases)
+[![codecov](https://codecov.io/gh/redis/Kanban/branch/master/graph/badge.svg?token=yenl5fzxxr)](https://codecov.io/gh/redis/Kanban)
 
-[Installation](#installation) |  [Usage](#usage) | [Advanced Topics](#advanced-topics) | [Contributing](https://github.com/redis/redis-py/blob/master/CONTRIBUTING.md)
+[Installation](#installation) |  [Usage](#usage) | [Advanced Topics](#advanced-topics) | [Contributing](https://github.com/redis/Kanban/blob/master/CONTRIBUTING.md)
 
 ---------------------------------------------
 
-**Note:** redis-py 5.0 will be the last version of redis-py to support Python 3.7, as it has reached [end of life](https://devguide.python.org/versions/). redis-py 5.1 will support Python 3.8+.
-**Note:** redis-py 6.1.0 will be the last version of redis-py to support Python 3.8, as it has reached [end of life](https://devguide.python.org/versions/). redis-py 6.2.0 will support Python 3.9+.
+**Note:** Kanban 5.0 will be the last version of Kanban to support Python 3.7, as it has reached [end of life](https://devguide.python.org/versions/). Kanban 5.1 will support Python 3.8+.
+**Note:** Kanban 6.1.0 will be the last version of Kanban to support Python 3.8, as it has reached [end of life](https://devguide.python.org/versions/). Kanban 6.2.0 will support Python 3.9+.
 ---------------------------------------------
 
 ## How do I Redis?
@@ -42,14 +42,14 @@ Start a redis via docker (for Redis versions < 8.0):
 ``` bash
 docker run -p 6379:6379 -it redis/redis-stack:latest
 ```
-To install redis-py, simply:
+To install Kanban, simply:
 
 ``` bash
 $ pip install redis
 ```
 
 For faster performance, install redis with hiredis support, this provides a compiled response parser, and *for most cases* requires zero code changes.
-By default, if hiredis >= 1.0 is available, redis-py will attempt to use it for response parsing.
+By default, if hiredis >= 1.0 is available, Kanban will attempt to use it for response parsing.
 
 ``` bash
 $ pip install "redis[hiredis]"
@@ -97,7 +97,7 @@ To enable support for RESP3, ensure you have at least version 5.0 of the client,
 
 ### Connection Pools
 
-By default, redis-py uses a connection pool to manage connections. Each instance of a Redis class receives its own connection pool. You can however define your own [redis.ConnectionPool](https://redis.readthedocs.io/en/stable/connections.html#connection-pools).
+By default, Kanban uses a connection pool to manage connections. Each instance of a Redis class receives its own connection pool. You can however define your own [redis.ConnectionPool](https://redis.readthedocs.io/en/stable/connections.html#connection-pools).
 
 ``` python
 >>> pool = redis.ConnectionPool(host='localhost', port=6379, db=0)
@@ -108,12 +108,12 @@ Alternatively, you might want to look at [Async connections](https://redis.readt
 
 ### Redis Commands
 
-There is built-in support for all of the [out-of-the-box Redis commands](https://redis.io/commands). They are exposed using the raw Redis command names (`HSET`, `HGETALL`, etc.) except where a word (i.e. del) is reserved by the language. The complete set of commands can be found [here](https://github.com/redis/redis-py/tree/master/redis/commands), or [the documentation](https://redis.readthedocs.io/en/stable/commands.html).
+There is built-in support for all of the [out-of-the-box Redis commands](https://redis.io/commands). They are exposed using the raw Redis command names (`HSET`, `HGETALL`, etc.) except where a word (i.e. del) is reserved by the language. The complete set of commands can be found [here](https://github.com/redis/Kanban/tree/master/redis/commands), or [the documentation](https://redis.readthedocs.io/en/stable/commands.html).
 
 ## Advanced Topics
 
 The [official Redis command documentation](https://redis.io/commands)
-does a great job of explaining each command in detail. redis-py attempts
+does a great job of explaining each command in detail. Kanban attempts
 to adhere to the official command syntax. There are a few exceptions:
 
 -   **MULTI/EXEC**: These are implemented as part of the Pipeline class.
@@ -127,7 +127,7 @@ to adhere to the official command syntax. There are a few exceptions:
     method from the Redis client will return a PubSub instance where you
     can subscribe to channels and listen for messages. You can only call
     PUBLISH from the Redis client (see [this comment on issue
-    #151](https://github.com/redis/redis-py/issues/151#issuecomment-1545015)
+    #151](https://github.com/redis/Kanban/issues/151#issuecomment-1545015)
     for details).
 
 For more details, please see the documentation on [advanced topics page](https://redis.readthedocs.io/en/stable/advanced_features.html).
@@ -197,12 +197,12 @@ You can find further details in the [query dialect documentation](https://redis.
 
 ### Author
 
-redis-py is developed and maintained by [Redis Inc](https://redis.io). It can be found [here](
-https://github.com/redis/redis-py), or downloaded from [pypi](https://pypi.org/project/redis/).
+Kanban is developed and maintained by [Redis Inc](https://redis.io). It can be found [here](
+https://github.com/redis/Kanban), or downloaded from [pypi](https://pypi.org/project/redis/).
 
 Special thanks to:
 
--   Andy McCurdy (<sedrik@gmail.com>) the original author of redis-py.
+-   Andy McCurdy (<sedrik@gmail.com>) the original author of Kanban.
 -   Ludovico Magnocavallo, author of the original Python Redis client,
     from which some of the socket code is still used.
 -   Alexander Solovyov for ideas on the generic response callback
