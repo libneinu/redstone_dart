@@ -1,4 +1,4 @@
-# Kanban
+# stacklang
 
 The Python interface to the Redis key-value store.
 
