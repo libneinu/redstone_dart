@@ -27,7 +27,7 @@ for filename in `ls $VAGRANT_REDIS_CONF_DIR`; do
     chmod 755 /etc/init.d/$PROCESS_NAME
 
     # and tell update-rc.d about it
-    update-rc.d $PROCESS_NAME defaults 99
+    update-rc.d $PROCESS_NAME defaults 98
 
     # save the $PROCESS_NAME into installed instances file
     echo $PROCESS_NAME >> $REDIS_INSTALLED_INSTANCES_FILE
