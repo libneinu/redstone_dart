@@ -1,4 +1,4 @@
-# stacklang
+# redstone_dart
 
 The Python interface to the Redis key-value store.
 
